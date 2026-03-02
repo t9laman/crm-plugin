@@ -1,0 +1,59 @@
+.wpsf-wrap .wpsf-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.wpsf-object-select {
+  min-width: 300px;
+}
+
+.wpsf-status-table {
+  margin-top: 16px;
+  max-width: 860px;
+}
+
+.wpsf-inline-result {
+  margin-left: 10px;
+  font-weight: 600;
+}
+
+.wpsf-inline-result.success {
+  color: #00a32a;
+}
+
+.wpsf-inline-result.error {
+  color: #d63638;
+}
+
+.wpsf-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 10px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.wpsf-status-success {
+  background: #00a32a;
+}
+
+.wpsf-status-error {
+  background: #d63638;
+}
+
+#wpsf-mapping-table input.regular-text {
+  width: 100%;
+}
+
+.wpsf-note {
+  color: #50575e;
+  margin-top: 6px;
+}
