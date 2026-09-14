@@ -1,0 +1,4 @@
+<?php
+namespace AIWP\Core;
+defined('ABSPATH')||exit;
+final class Backup { public function save(string $session,string $fix,string $type,string|int $id,mixed $before,mixed $after=null):int|\WP_Error{global $wpdb;$ok=$wpdb->insert($wpdb->prefix.'aiwp_assistant_backups',array('session_id'=>$session,'fix_id'=>$fix,'object_type'=>$type,'object_id'=>(string)$id,'before_value'=>maybe_serialize($before),'after_value'=>maybe_serialize($after),'created_at'=>current_time('mysql',true)),array('%s','%s','%s','%s','%s','%s','%s'));return $ok?$wpdb->insert_id:new \WP_Error('aiwp_backup_failed',__('Restore point could not be stored. No changes were made.','ai-wordpress-assistant'));} public function records(string $session):array{global $wpdb;return $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}aiwp_assistant_backups WHERE session_id=%s AND restored_at IS NULL ORDER BY id DESC",$session),ARRAY_A);} }

@@ -1,0 +1,4 @@
+<?php
+namespace AIWP\Core;
+defined('ABSPATH')||exit;
+final class Rollback { public function restore(string $session):array|\WP_Error{ $b=new Backup();$records=$b->records($session);foreach($records as $r){$v=maybe_unserialize($r['before_value']);if('post_meta'===$r['object_type']){if(null===$v)delete_post_meta((int)$r['object_id'],'_wp_attachment_image_alt');else update_post_meta((int)$r['object_id'],'_wp_attachment_image_alt',$v);}elseif('post_excerpt'===$r['object_type'])wp_update_post(array('ID'=>(int)$r['object_id'],'post_excerpt'=>(string)$v));elseif('option'===$r['object_type']){if(null===$v)delete_option($r['object_id']);else update_option($r['object_id'],$v,false);} global $wpdb;$wpdb->update($wpdb->prefix.'aiwp_assistant_backups',array('restored_at'=>current_time('mysql',true)),array('id'=>$r['id']),array('%s'),array('%d'));}return array('restored'=>count($records));} }

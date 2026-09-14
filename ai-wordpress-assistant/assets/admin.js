@@ -1,0 +1,7 @@
+(function () {'use strict';
+ const root=window.aiwpAssistant, el=document.getElementById('aiwp-foundation-result'); if(!root)return;
+ const request=(path,method='GET',data)=>fetch(root.restUrl+path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-WP-Nonce':root.restNonce},body:data?JSON.stringify(data):undefined}).then(async r=>{const x=await r.json();if(!r.ok)throw new Error(x.message||'Request failed');return x;});
+ async function scan(){el.textContent='Starting scan…';let x=await request('/scan','POST');while(!x.complete){el.textContent=`Scanning: ${x.progress||0}%`;x=await request('/scan/'+x.scan_id,'POST');}el.textContent=`Scan complete: ${x.issues.length} issues detected.`;window.aiwpScan=x.scan_id;}
+ async function fix(mode){if(!window.aiwpScan){await scan();}if(mode==='all'&&!window.confirm('A restore point will be created. Safe fixes will be verified and rolled back if verification fails. High-risk items will not be applied. Continue?'))return;el.textContent='Creating restore point and applying permitted fixes…';const x=await request('/fix-all','POST',{scan_id:window.aiwpScan,mode});el.textContent=`Fix complete: ${x.successful} successful, ${x.failed} failed, ${x.rolled_back} rolled back, ${x.manual} require manual action.`;}
+ document.addEventListener('click',e=>{if(e.target.id==='aiwp-scan')scan().catch(x=>el.textContent=x.message);if(e.target.id==='aiwp-fix-safe')fix('safe').catch(x=>el.textContent=x.message);if(e.target.id==='aiwp-fix-all')fix('all').catch(x=>el.textContent=x.message);});
+}());
