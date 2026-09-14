@@ -1,0 +1,7 @@
+.aiwp-wrap { max-width: 1100px; }
+.aiwp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
+.aiwp-card, .aiwp-notice { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 20px; }
+.aiwp-notice { border-left: 4px solid #2271b1; margin: 20px 0; }
+.aiwp-score { color: #1d2327; font-size: 48px; font-weight: 700; line-height: 1; margin: 18px 0; }
+.aiwp-score span { color: #646970; font-size: 20px; font-weight: 400; }
+#aiwp-foundation-result { font-weight: 600; margin-top: 12px; }
